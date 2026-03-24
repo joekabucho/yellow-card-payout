@@ -1,0 +1,135 @@
+.nav {
+  background: #fff;
+  border-right: 1px solid #e0e0e0;
+  padding: 0;
+  min-height: 100vh;
+  width: 250px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.navContent {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 20px 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px 24px;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.title {
+  color: #000;
+}
+
+.logoMark {
+  width: 56px;
+  height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, rgba(91, 44, 160, 0.12), rgba(242, 201, 76, 0.2), rgba(15, 139, 109, 0.12));
+  border: 1px solid rgba(91, 44, 160, 0.25);
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.logoImage {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  display: block;
+}
+
+.navList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  color: #666;
+  text-decoration: none;
+  transition: all 0.2s;
+  border-left: 3px solid transparent;
+}
+
+.navLink:hover {
+  background: rgba(242, 201, 76, 0.14);
+  color: #000;
+}
+
+.navLink.active {
+  background: rgba(91, 44, 160, 0.12);
+  color: #5b2ca0;
+  border-left-color: #0f8b6d;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .nav {
+    width: 100%;
+    height: auto;
+    position: relative;
+    border-right: none;
+    border-bottom: 1px solid #e0e0e0;
+    min-height: auto;
+  }
+
+  .navContent {
+    flex-direction: row;
+  }
+
+  .logo {
+    padding: 0 20px;
+    border-bottom: none;
+    border-right: 1px solid #f0f0f0;
+  }
+
+  .logoMark {
+    width: 48px;
+    height: 48px;
+  }
+
+  .logoImage {
+    width: 38px;
+    height: 38px;
+  }
+
+  .navList {
+    flex-direction: row;
+    flex: 1;
+    gap: 0;
+  }
+
+  .navLink {
+    border-left: none;
+    border-bottom: 3px solid transparent;
+    padding: 12px 16px;
+    white-space: nowrap;
+  }
+
+  .navLink.active {
+    border-left: none;
+    border-bottom-color: #0f8b6d;
+  }
+}

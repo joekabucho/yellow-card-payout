@@ -1,0 +1,52 @@
+{
+  "name": "yellowcard",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "init": "tsx scripts/init.ts",
+    "test:behaviors": "tsx scripts/test-behaviors.ts",
+    "worker": "tsx workers/payout-processor.ts",
+    "reconciliation": "tsx lib/queue/reconciliation.ts",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f"
+  },
+  "dependencies": {
+    "@types/pg": "^8.20.0",
+    "dotenv": "^17.3.1",
+    "express-rate-limit": "^8.3.1",
+    "kafkajs": "^2.2.4",
+    "next": "^16.2.1",
+    "pg": "^8.20.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.37",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitest/coverage-v8": "^4.1.1",
+    "eslint": "^9.39.4",
+    "eslint-config-next": "^16.2.1",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.1"
+  },
+  "description": "Production-grade payout processing service with Postgres, Kafka event-driven architecture, rate limiting, and reconciliation.",
+  "keywords": [
+    "payments",
+    "payout",
+    "kafka",
+    "postgres",
+    "event-driven"
+  ],
+  "author": "yellowcard-assessment",
+  "license": "ISC"
+}
