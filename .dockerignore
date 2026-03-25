@@ -1,0 +1,11 @@
+node_modules
+.next
+.git
+.gitignore
+README.md
+.env*
+*.test.ts
+tests
+coverage
+.vscode
+.idea

@@ -8,7 +8,7 @@ export function getKafka(): Kafka {
   if (!kafkaInstance) {
     kafkaInstance = new Kafka({
       clientId: "yellowcard-payout",
-      brokers: (process.env.KAFKA_BROKERS || "localhost:9092").split(","),
+      brokers: (process.env.KAFKA_BROKERS || "kafka:29092").split(","),
     });
   }
 

@@ -256,7 +256,7 @@ export async function startPayoutWorker(): Promise<void> {
 
   await recoverInFlightPayouts();
 
-  await consumer.subscribe({ topic: TOPICS.PAYOUT_CREATED, fromBeginning: false });
+  await consumer.subscribe({ topic: TOPICS.PAYOUT_CREATED, fromBeginning: true });
 
   await consumer.run({
     eachMessage: async ({ message }) => {

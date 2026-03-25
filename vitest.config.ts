@@ -8,7 +8,6 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       reporter: ["text", "html"],
-      all: true,
       include: [
         "lib/payouts/utils.ts",
         "lib/payouts/catalog.ts",

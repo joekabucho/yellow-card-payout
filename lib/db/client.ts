@@ -5,7 +5,7 @@ let pool: Pool | null = null;
 export function getPool(): Pool {
   if (!pool) {
     pool = new Pool({
-      connectionString: process.env.DATABASE_URL || "postgresql://yellowcard:password@localhost:5432/yellowcard",
+      connectionString: process.env.DATABASE_URL || "postgresql://yellowcard:password@postgres:5432/yellowcard",
       max: 20,
       idleTimeoutMillis: 30000,
       connectionTimeoutMillis: 2000,
@@ -22,7 +22,8 @@ export function getPool(): Pool {
 export async function initializeDatabase(): Promise<void> {
   const client = new Client({
     connectionString:
-      process.env.DATABASE_URL || "postgresql://yellowcard:password@localhost:5432/yellowcard",
+      process.env.DATABASE_URL ||
+        "postgresql://yellowcard:password@postgres:5432/yellowcard",
   });
 
   try {

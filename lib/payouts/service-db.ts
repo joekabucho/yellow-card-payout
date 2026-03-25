@@ -3,6 +3,7 @@ import { publishEvent, TOPICS } from "@/lib/queue/kafka";
 import { fingerprint, createPayoutId, nowIso } from "@/lib/payouts/utils";
 import { pickProvider } from "@/lib/payouts/catalog";
 import type { CreatePayoutRequest } from "@/lib/payouts/types";
+import { cacheGet, cacheSet, cacheDelete } from "@/lib/cache/redis";
 
 export interface PayoutRecord {
   id: string;
@@ -186,6 +187,13 @@ export async function createPayoutAsync(
 }
 
 export async function getPayoutById(id: string): Promise<PayoutRecord> {
+  // Try cache first
+  const cacheKey = `payout:${id}`;
+  const cached = await cacheGet<PayoutRecord>(cacheKey);
+  if (cached) {
+    return cached;
+  }
+
   const pool = getPool();
   const result = await pool.query(
     "SELECT * FROM payouts WHERE id = $1",
@@ -196,7 +204,12 @@ export async function getPayoutById(id: string): Promise<PayoutRecord> {
     throw new NotFoundError(`Payout ${id} not found`);
   }
 
-  return result.rows[0] as PayoutRecord;
+  const payout = result.rows[0] as PayoutRecord;
+  
+  // Cache for 5 minutes
+  await cacheSet(cacheKey, payout, 300);
+  
+  return payout;
 }
 
 export async function updatePayoutStatus(
@@ -217,6 +230,9 @@ export async function updatePayoutStatus(
     "INSERT INTO payout_history (payout_id, status, message) VALUES ($1, $2, $3)",
     [id, status, message],
   );
+
+  // Invalidate cache on update
+  await cacheDelete(`payout:${id}`);
 
   return getPayoutById(id);
 }
