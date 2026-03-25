@@ -21,39 +21,45 @@ PENDING → PROCESSING → SUCCESS
 
 ## What's implemented
 
-✅ **Postgres-backed**
+ **Postgres-backed**
 - Durable payout ledger
 - Idempotency via `(partnerId, referenceId)` UNIQUE constraint
 - Request fingerprinting for conflict detection
 - Payout history and webhook event log
 
-✅ **Kafka event-driven**
+ **Kafka event-driven**
 - Async publisher-subscriber pattern
 - Durable event log for replay and recovery
 - Multiple workers can run in parallel
 - Consumer group offset management
 
-✅ **Rate limiting**
+ **Redis caching**
+- In-memory cache layer for frequently accessed data
+- Configurable TTL for cache entries
+- Cache utilities for get/set/delete operations
+- Used for caching payout data and reducing DB load
+
+ **Rate limiting**
 - Per-IP: 100 requests/60s (configurable)
 - Returns 429 Too Many Requests
 - `X-RateLimit-Remaining` header
 
-✅ **State machine**
+ **State machine**
 - PENDING → PROCESSING → SUCCESS/FAILED/UNKNOWN
 - History tracking for audit trail
 - Webhook idempotency via externalEventId
 
-✅ **PSP adapters**
+ **PSP adapters**
 - Paystack, Flutterwave, Cellulant, Hubtel
 - Deterministic mock outcomes (configurable by reference ID)
 - Retry strategy: exponential backoff (1s, 3s, 9s), max 3 retries
 
-✅ **Reconciliation job**
+ **Reconciliation job**
 - Every 5 minutes, queries `UNKNOWN` payouts > 10 minutes old
 - Calls PSP status API to resolve ambiguity
 - Moves payouts to terminal state (SUCCESS/FAILED)
 
-✅ **Webhook processing**
+ **Webhook processing**
 - Validates provider reference matches payout
 - Detects replay via `externalEventId`
 - Idempotent status updates
@@ -99,6 +105,7 @@ This starts:
 2. Zookeeper on `localhost:2181`
 3. Kafka on `localhost:9092`
 4. Kafka UI on `http://localhost:8081`
+5. Redis on `localhost:6379`
 
 If you want to follow container logs:
 
@@ -405,34 +412,7 @@ curl -X POST http://localhost:3000/api/webhooks/psp/paystack-ng \
 6. Dashboard refreshes every 2.5 seconds showing status changes
 7. Check payout history in card to see full lifecycle
 
-## Design highlights for interview
+## Local runbook
 
-### Financial correctness
-- ACID idempotency: `(partnerId, reference_id)` UNIQUE constraint
-- No duplicate money movement even under network uncertainty
-
-### Scalability
-- Horizontal: add more workers to consume Kafka backlog
-- Worker throughput: independent of API request rate
-
-### Reliability
-- PSP failures: retry with exponential backoff
-- Timeouts: explicit UNKNOWN state, reconciliation resolves
-- Worker crashes: Kafka replay, DB state is source of truth
-
-### Observability
-- Payout history: full lifecycle in DB
-- Status machine: clear states for debugging
-- Rate limiting: prevent resource exhaustion
-
-## Next steps for production
-
-1. **Postgres replication** for HA
-2. **Kafka cluster** for durability
-3. **Webhook signature validation** (HMAC)
-4. **Circuit breakers** for failing PSPs
-5. **Structured logging** to ELK/Splunk
-6. **Distributed tracing** (OpenTelemetry)
-7. **Compliance**: data retention, audit logs
-8. **Monitoring dashboard**: real-time metrics
+### Prerequisites
 
